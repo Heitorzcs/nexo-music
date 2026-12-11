@@ -327,6 +327,23 @@ body.timeline-dragging *{user-select:none;-webkit-user-select:none}
         <div class="slider-head"><span>Pausa entre áudios da sequência</span><b id="vSeqGap">0.60 s</b></div>
         <input type="range" id="seqGap" min="0" max="2.5" step="0.05" value="0.6">
       </div>
+      <div class="beat-gen" style="border-color:#e879f9">
+        <div class="beat-gen-head"><span>🎙️ Transição entre cantores</span><span class="mut">Crossfade local</span></div>
+        <div class="grid2">
+          <label class="mut">Modo
+            <select id="voiceTransition" style="margin-top:4px">
+              <option value="crossfade" selected>Crossfade suave</option>
+              <option value="overlap">Dueto sobreposto</option>
+              <option value="gap">Pausa entre takes</option>
+            </select>
+          </label>
+          <div class="slider-box" style="margin:0">
+            <div class="slider-head"><span>Duração</span><b id="vTransition">0.60 s</b></div>
+            <input type="range" id="transitionLen" min="0.10" max="2.50" step="0.05" value="0.60">
+          </div>
+        </div>
+        <div class="mut">O primeiro cantor sai enquanto o segundo entra. “Dueto” mantém os dois mais tempo juntos; “Pausa” conserva o espaçamento tradicional.</div>
+      </div>
       <div class="row" style="margin-top:8px">
         <button id="btnRec" style="flex:1">● Gravar take no Mic</button>
         <span id="chrono" style="font:700 16px monospace;min-width:54px;text-align:center">00:00</span>
@@ -1403,17 +1420,40 @@ function assembleVoiceSequence(autoTrigger = true) {
 
   const c = ac();
   const sr = c.sampleRate;
+  const transitionMode = $("voiceTransition")?.value || "crossfade";
+  const transitionSeconds = clamp(num("transitionLen", 0.6), 0.1, 2.5);
   const gapSamples = Math.round(clamp(num("seqGap", 0.6), 0, 5) * sr);
   const parts = voiceSeq.map(item => resampleMono(item.samples, item.sr, sr));
-  const totalLen = parts.reduce((acc, p) => acc + p.length, 0) + gapSamples * Math.max(0, parts.length - 1);
+  const requestedOverlap = Math.round(transitionSeconds * sr);
+  const maxOverlap = parts.length > 1
+    ? Math.min(...parts.slice(0, -1).map((p, i) => Math.min(p.length, parts[i + 1].length)))
+    : 0;
+  const overlapSamples = transitionMode === "gap" ? 0 : Math.min(requestedOverlap, Math.floor(maxOverlap * 0.85));
+  const betweenSamples = transitionMode === "gap" ? gapSamples : -overlapSamples;
+  const totalLen = parts.reduce((acc, p) => acc + p.length, 0) + betweenSamples * Math.max(0, parts.length - 1);
   const buf = c.createBuffer(1, Math.max(1, totalLen), sr);
   const ch = buf.getChannelData(0);
 
   let cursor = 0;
   parts.forEach((p, idx) => {
-    ch.set(p, cursor);
-    cursor += p.length;
-    if (idx < parts.length - 1) cursor += gapSamples;
+    if (transitionMode === "gap" || !overlapSamples || idx === 0) {
+      ch.set(p, cursor);
+    } else {
+      for (let i = 0; i < p.length && cursor + i < ch.length; i++) {
+        const fadeIn = i < overlapSamples ? Math.sqrt(i / overlapSamples) : 1;
+        const fadeOut = idx < parts.length - 1 && i >= p.length - overlapSamples
+          ? Math.sqrt((p.length - i) / overlapSamples) : 1;
+        ch[cursor + i] += p[i] * Math.min(fadeIn, fadeOut);
+      }
+    }
+    if (transitionMode !== "gap" && overlapSamples && idx < parts.length - 1) {
+      const tailStart = cursor + p.length - overlapSamples;
+      for (let i = 0; i < overlapSamples && tailStart + i < ch.length; i++) {
+        const fadeOut = Math.sqrt((overlapSamples - i) / overlapSamples);
+        ch[tailStart + i] *= fadeOut;
+      }
+    }
+    cursor += p.length + betweenSamples;
   });
 
   rawVoiceBuf = buf;
@@ -1428,9 +1468,14 @@ function assembleVoiceSequence(autoTrigger = true) {
   $("btnTrans").disabled = false;
   setOffsetMs(0);
 
+  const transitionLabel = voiceSeq.length > 1
+    ? (transitionMode === "gap"
+      ? `pausa de ${(gapSamples / sr).toFixed(2)}s`
+      : `${transitionMode === "overlap" ? "dueto" : "crossfade"} de ${(overlapSamples / sr).toFixed(2)}s`)
+    : "";
   const label = voiceSeq.length === 1
     ? `${voiceSeq[0].name} · ${fmt(buf.duration)}`
-    : `${voiceSeq.length} áudios em sequência · ${fmt(buf.duration)}`;
+    : `${voiceSeq.length} áudios · ${transitionLabel} · ${fmt(buf.duration)}`;
   $("iVoice").textContent = label;
 
   renderSeq();
@@ -1511,6 +1556,15 @@ $("seqGap").oninput = () => {
   $("vSeqGap").textContent = num("seqGap", 0.6).toFixed(2) + " s";
 };
 $("seqGap").onchange = () => {
+  if (voiceSeq.length) assembleVoiceSequence(false);
+};
+$("transitionLen").oninput = () => {
+  $("vTransition").textContent = num("transitionLen", 0.6).toFixed(2) + " s";
+};
+$("transitionLen").onchange = () => {
+  if (voiceSeq.length) assembleVoiceSequence(false);
+};
+$("voiceTransition").onchange = () => {
   if (voiceSeq.length) assembleVoiceSequence(false);
 };
 
