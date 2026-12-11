@@ -7,8 +7,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="format-detection" content="telephone=no">
-<meta name="theme-color" content="#09090f">
-<link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22EX%20%C3%89%20EX%20%E2%80%94%20Est%C3%BAdio%20Vocal%20Mobile%22%2C%22short_name%22%3A%22EX%20%C3%89%20EX%22%2C%22description%22%3A%22Edi%C3%A7%C3%A3o%20manual%20de%20voz%20e%20beat%20em%20127%20BPM.%22%2C%22lang%22%3A%22pt-BR%22%2C%22start_url%22%3A%22./%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%2309090f%22%2C%22theme_color%22%3A%22%2309090f%22%2C%22orientation%22%3A%22portrait-primary%22%7D">
+<meta name="theme-color" content="#07111f">
+<link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22NEXO%20MUSIC%20%E2%80%94%20Est%C3%BAdio%20musical%22%2C%22short_name%22%3A%22NEXO%20MUSIC%22%2C%22description%22%3A%22Est%C3%BAdio%20musical%20gratuito%20para%20voz%20e%20beat.%22%2C%22lang%22%3A%22pt-BR%22%2C%22start_url%22%3A%22./%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%2307111f%22%2C%22theme_color%22%3A%22%2307111f%22%2C%22orientation%22%3A%22portrait-primary%22%7D">
 <title>NEXO MUSIC — Biblioteca e estúdio musical</title>
 <meta name="description" content="Grave, corte, encaixe no beat de 127 BPM e exporte MP3 direto do celular. Edição manual com toque, sem recomeçar do zero.">
 <link rel="canonical" href="https://heitorzcs.github.io/nexo-music/">
@@ -40,9 +40,9 @@
 
 <style>
 :root{
-  --bg:#0b1020;--card:#151a2d;--card2:#202744;--line:#354064;
-  --txt:#f7f5ff;--mut:#a9b1cb;--cy:#9b87f5;--mg:#f4c95d;
-  --ok:#34d399;--warn:#fbbf24;--bad:#f87171;
+  --bg:#07111f;--card:#0d1b2a;--card2:#12263a;--line:#2f4d63;
+  --txt:#f3f7fb;--mut:#b4c4d3;--cy:#38bdf8;--mg:#f59e0b;
+  --ok:#34d399;--warn:#fbbf24;--bad:#fb7185;
   --safe-b:env(safe-area-inset-bottom,0px);
   --safe-t:env(safe-area-inset-top,0px);
 }
@@ -73,7 +73,7 @@ body{
 
 /* Status Banner */
 #status{
-  background:#191633;border:1px solid #5b21b6;border-radius:12px;
+  background:#102a3c;border:1px solid #1d6686;border-radius:12px;
   padding:10px 12px;font-size:13.5px;color:#ede9fe;margin-bottom:10px;
 }
 #status.ok{background:#0b261d;border-color:#059669;color:#a7f3d0}
@@ -121,7 +121,7 @@ button.bad{background:var(--bad);border-color:var(--bad);color:#09090f}
 
 .cta{
   width:100%;min-height:52px;font-size:16px;font-weight:800;border:0;
-  background:linear-gradient(90deg,#7c3aed,#d946ef);color:#fff;
+  background:linear-gradient(90deg,#0e7490,#0369a1);color:#fff;
 }
 
 /* Custom File Button for Mobile */
@@ -136,7 +136,7 @@ button.bad{background:var(--bad);border-color:var(--bad);color:#09090f}
 /* Beat Generator Box */
 .beat-gen{
   margin-top:10px;padding:10px;border-radius:12px;
-  background:#10101a;border:1px solid #2b2b44;display:grid;gap:8px;
+  background:#0a1c2d;border:1px solid #28526c;display:grid;gap:8px;
 }
 .beat-gen-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:var(--cy)}
 
@@ -268,18 +268,24 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .drive-card{border-color:#4285f4}.drive-status{font-size:12px;color:var(--mut);margin-top:8px;min-height:18px}.drive-status.ok{color:var(--ok)}.drive-status.err{color:var(--bad)}
 .social-card{margin-top:12px;padding:12px;border:1px solid #e879f9;border-radius:14px;background:#171326}.social-card h3{margin:0 0 5px;font-size:15px;color:var(--mg)}
 .playlist-card{border-color:#f4c95d}.playlist-title{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.playlist-list{display:grid;gap:10px;margin-top:12px}.playlist-empty{padding:18px 10px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--mut)}.playlist-item{padding:10px;background:#171326;border:1px solid #4c3b72;border-radius:14px}.playlist-head{display:flex;justify-content:space-between;gap:8px;align-items:center}.playlist-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.playlist-actions button,.playlist-track button{min-height:32px;padding:4px 8px;font-size:11px}.playlist-actions .danger{color:var(--bad)}.playlist-tracks{display:grid;gap:5px;margin-top:8px}.playlist-track{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px;border-radius:9px;background:var(--card2);font-size:12px}.playlist-track>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.playlist-track>div{display:flex;gap:4px;flex:none}@media(max-width:430px){.playlist-head{display:grid}.playlist-actions{justify-content:flex-start}}
+.library-hero{background:radial-gradient(circle at 100% 0%,#164e63 0%,var(--card) 52%);border-color:#1e7493}
+.library-draft{background:#0b2031}
+.library-cover{background:linear-gradient(135deg,#075985,#0f766e)}
+.social-card{border-color:#b45309;background:#102333}
+.playlist-card{border-color:#b7791f}
+.playlist-item{background:#102333;border-color:#2f6276}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="topbar">
+<main class="wrap">
+  <header class="topbar">
     <div class="brand">NEXO <span>MUSIC</span></div>
     <div class="top-actions">
       <span class="welcome-user" id="welcomeUser" aria-live="polite"></span>
       <span class="pill" id="bpmPill">127.0 BPM</span><span class="pill" id="libraryCount">0 salvos</span>
       <button id="btnUndo" style="min-height:36px;padding:4px 8px;font-size:12px" disabled>↩</button><button id="btnRedo" style="min-height:36px;padding:4px 8px;font-size:12px" disabled>↪</button>
     </div>
-  </div>
+  </header>
 
   <div id="status" role="status" aria-live="polite">1) Coloque ou gere um beat (opcional). 2) Adicione seus áudios de voz em sequência.</div>
 
@@ -295,7 +301,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   <section id="tabLibrary" class="panel active" role="tabpanel" aria-labelledby="tabBtnLibrary">
     <div class="card library-hero"><div class="library-kicker">NEXO MUSIC · SEU ACERVO</div><h2>Salve, encontre e transforme suas músicas</h2><p class="mut">Tudo que você importar fica salvo neste dispositivo. Funciona com funk, modão, sertanejo, trap, rap, gospel, pagode, MPB, rock, pop, forró, eletrônica e qualquer outro estilo.</p></div>
     <div class="card drive-card"><h2 style="color:var(--mg)">Login e backup no Google Drive</h2><p class="mut">Autorize o NEXO MUSIC a salvar os arquivos criados por você no seu próprio Google Drive. O app não recebe sua senha e não usa servidor próprio.</p><div class="row"><button id="btnGoogleLogin" class="cy">Entrar com Google</button><button id="btnGoogleLogout" hidden>Sair</button></div><div id="driveUser" class="mut">Não conectado</div><div id="driveStatus" class="drive-status">Configuração pendente</div><button id="btnDriveSync" class="ok" style="width:100%;margin-top:8px">☁️ Sincronizar arquivos locais</button></div>
-    <div class="card"><h2 style="color:var(--cy)">Adicionar ao acervo</h2><label class="file-btn">📁 Importar áudio ou vídeo do aparelho<input type="file" id="libraryFile" accept="audio/*,video/*,.mp3,.wav,.m4a,.ogg,.aac,.flac,.mp4,.webm,.mov"></label><div class="row"><input id="libraryUrl" type="url" placeholder="Cole um link do YouTube ou outra fonte" style="flex:1;min-width:220px"><button id="btnSaveUrl" class="cy">🔗 Salvar link</button></div><div class="mut">Links ficam organizados no acervo para você copiar ou abrir. A página portátil não baixa áudio diretamente do YouTube; use arquivos que você tenha direito de baixar.</div><div id="libraryDraft" class="library-draft" hidden></div></div>
+    <div class="card"><h2 style="color:var(--cy)">Adicionar ao acervo</h2><label class="file-btn">📁 Importar áudio ou vídeo do aparelho<input type="file" id="libraryFile" accept="audio/*,video/*,.mp3,.wav,.m4a,.ogg,.aac,.flac,.mp4,.webm,.mov"></label><div class="row"><input id="libraryUrl" type="url" placeholder="Cole um link direto de MP3, WAV ou MP4" style="flex:1;min-width:220px"><button id="btnSaveUrl" class="cy">🔗 Salvar link</button></div><div class="mut">Arquivos importados têm “Baixar original” e opções de conversão. Links diretos de mídia tentam baixar automaticamente; páginas do YouTube ficam salvas para abrir, pois o GitHub Pages não converte esse tipo de página.</div><div id="libraryDraft" class="library-draft" hidden></div></div>
     <div class="card"><div class="library-toolbar"><input id="librarySearch" type="search" placeholder="🔎 Buscar por nome, artista ou gênero"><select id="libraryGenre"><option value="">Todos os gêneros</option><option>Funk</option><option>Modão / Sertanejo</option><option>Trap / Drill</option><option>Rap / Hip-hop</option><option>Pagode / Samba</option><option>Forró / Piseiro</option><option>MPB</option><option>Pop</option><option>Rock</option><option>Gospel</option><option>R&B</option><option>Eletrônica</option><option>Reggae</option><option>Jazz / Blues</option><option>K-pop</option><option>Instrumental</option><option>Outro</option></select></div><div class="library-toolbar"><select id="librarySort"><option value="new">Mais recentes</option><option value="name">Nome A–Z</option><option value="fav">Favoritos</option></select><span class="mut" id="librarySummary">Nenhum item salvo</span></div><div id="libraryList" class="library-list"></div></div>
     <div class="card playlist-card"><div class="playlist-title"><div><h2 style="color:var(--mg);margin-bottom:3px">📁 Playlists e pastas</h2><div class="mut">Separe projetos, álbuns, estilos ou músicas prontas para postar.</div></div><span class="pill">organizador</span></div><div class="row"><input id="playlistName" placeholder="Nome da playlist, ex.: Meu álbum 2026" style="flex:1;min-width:210px"><button id="btnCreatePlaylist" class="cy">＋ Criar playlist</button></div><div class="grid2"><select id="playlistSelect"><option>Carregando playlists…</option></select><select id="playlistTrack"><option>Carregando músicas…</option></select></div><button id="btnAddPlaylistTrack" class="ok" style="width:100%;margin-top:8px">＋ Adicionar música à playlist</button><div id="playlistStatus" class="drive-status"></div><div id="playlistList" class="playlist-list"></div></div>
   </section>
@@ -653,7 +659,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <label class="volume-control" title="Volume"><span>🔊</span><input id="playerVolume" type="range" min="0" max="100" value="100" aria-label="Volume"></label>
     </div>
   </div>
-</div>
+</main>
 
 <script>
 /* Codificador MP3 lamejs embutido */
@@ -3475,10 +3481,14 @@ async function libPut(x){const d=await libOpen();return new Promise((ok,no)=>{co
 async function libDelete(id){const d=await libOpen();return new Promise((ok,no)=>{const q=d.transaction(LIB_STORE,'readwrite').objectStore(LIB_STORE).delete(id);q.onsuccess=ok;q.onerror=()=>no(q.error);});}
 function uid(){return crypto.randomUUID?crypto.randomUUID():'nexo-'+Date.now()+'-'+Math.random().toString(16).slice(2);}
 function ytId(v){try{const u=new URL(v);return u.hostname.includes('youtu.be')?u.pathname.slice(1):u.searchParams.get('v')||'';}catch(_){return'';}}
-function cover(name,video=false){const c=document.createElement('canvas');c.width=c.height=600;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,600,600);g.addColorStop(0,'#7c3aed');g.addColorStop(.55,'#d946ef');g.addColorStop(1,'#22d3ee');x.fillStyle=g;x.fillRect(0,0,600,600);x.fillStyle='rgba(5,5,15,.4)';x.fillRect(0,390,600,210);x.fillStyle='#fff';x.font='800 52px sans-serif';x.fillText(video?'NEXO VIDEO':'NEXO MUSIC',32,475);x.font='700 26px sans-serif';x.fillText(String(name||'Minha música').slice(0,28),32,530);return c.toDataURL('image/png');}
+function cover(name,video=false){const c=document.createElement('canvas');c.width=c.height=600;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,600,600);g.addColorStop(0,'#075985');g.addColorStop(.55,'#0f766e');g.addColorStop(1,'#f59e0b');x.fillStyle=g;x.fillRect(0,0,600,600);x.fillStyle='rgba(3,15,28,.48)';x.fillRect(0,390,600,210);x.fillStyle='#fff';x.font='800 52px sans-serif';x.fillText(video?'NEXO VIDEO':'NEXO MUSIC',32,475);x.font='700 26px sans-serif';x.fillText(String(name||'Minha música').slice(0,28),32,530);return c.toDataURL('image/png');}
 function guess(n){n=n.toLowerCase();if(/funk|mandelao/.test(n))return'Funk';if(/modao|sert|sofrencia/.test(n))return'Modão / Sertanejo';if(/trap|drill/.test(n))return'Trap / Drill';if(/rap|hip.?hop/.test(n))return'Rap / Hip-hop';if(/pagode|samba/.test(n))return'Pagode / Samba';if(/forro|piseiro/.test(n))return'Forró / Piseiro';return'Outro';}
-function renderLibrary(){const box=$('libraryList'),query=($('librarySearch').value||'').toLowerCase(),genre=$('libraryGenre').value,sort=$('librarySort').value;if(!box)return;let a=libItems.filter(i=>(!query||[i.name,i.genre,i.source].join(' ').toLowerCase().includes(query))&&(!genre||i.genre===genre));a.sort((x,y)=>sort==='name'?x.name.localeCompare(y.name):sort==='fav'?(y.favorite?1:0)-(x.favorite?1:0)||y.created-x.created:y.created-x.created);$('libraryCount').textContent=libItems.length+' salvos';$('librarySummary').textContent=a.length+' item(ns)';box.innerHTML=a.length?a.map(i=>`<article class="library-item"><img class="library-cover" src="${i.cover||cover(i.name,i.kind==='video')}" alt="Capa"><div class="library-info"><div class="library-name">${libEsc(i.name)}</div><div class="library-meta">${libEsc(i.genre)} · ${i.kind==='link'?'link salvo':(i.type||'arquivo')}</div><div class="library-convert"><select data-format="${i.id}"><option value="mp3">Converter para MP3</option><option value="wav">Converter para WAV</option><option value="cover">Gerar capa PNG</option></select><button class="cy" data-get="${i.id}">${i.kind==='link'?'Abrir':'Baixar'}</button></div></div><div class="library-actions"><button class="fav" data-fav="${i.id}">${i.favorite?'★':'☆'}</button><button class="danger" data-del="${i.id}">×</button></div></article>`).join(''):'<div class="library-empty">Seu acervo está vazio. Importe um arquivo ou salve um link acima.</div>';box.querySelectorAll('[data-fav]').forEach(b=>b.onclick=async()=>{const i=libItems.find(x=>x.id===b.dataset.fav);i.favorite=!i.favorite;await libPut(i);renderLibrary();});box.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(confirm('Excluir este item?')){await libDelete(b.dataset.del);libItems=libItems.filter(x=>x.id!==b.dataset.del);renderLibrary();}});box.querySelectorAll('[data-get]').forEach(b=>b.onclick=()=>libraryGet(libItems.find(x=>x.id===b.dataset.get),box.querySelector(`[data-format="${b.dataset.get}"]`).value));}
-async function libraryGet(i,format){if(i.kind==='link'){window.open(i.source,'_blank','noopener');return;}if(format==='cover'){const a=document.createElement('a');a.href=i.cover||cover(i.name);a.download=i.name+'.png';a.click();return;}try{setStatus('Convertendo '+format.toUpperCase()+'...');const buf=await ac().decodeAudioData(await i.blob.arrayBuffer()),out=format==='mp3'?encodeMp3(buf,192):encodeWav(buf),a=document.createElement('a');a.href=URL.createObjectURL(out);a.download=i.name.replace(/\.[^.]+$/,'')+'.'+format;a.click();setStatus('Arquivo pronto para salvar.','ok');}catch(e){setStatus('Este arquivo não pôde ser convertido no navegador.','err');}}
+function isYoutubePage(url){try{const h=new URL(url).hostname.toLowerCase();return h.includes('youtube.com')||h.includes('youtu.be');}catch(_){return false;}}
+function safeFilename(name,ext='bin'){const base=String(name||'nexo-music').replace(/\.[^.]+$/,'').replace(/[^a-z0-9à-ÿ _-]/gi,'').trim()||'nexo-music';return base+'.'+ext;}
+function downloadBlob(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);}
+function linkButtonLabel(i){if(i.kind!=='link')return'Baixar original';return isYoutubePage(i.source)?'Abrir YouTube':'Baixar arquivo';}
+function renderLibrary(){const box=$('libraryList'),query=($('librarySearch').value||'').toLowerCase(),genre=$('libraryGenre').value,sort=$('librarySort').value;if(!box)return;let a=libItems.filter(i=>(!query||[i.name,i.genre,i.source].join(' ').toLowerCase().includes(query))&&(!genre||i.genre===genre));a.sort((x,y)=>sort==='name'?x.name.localeCompare(y.name):sort==='fav'?(y.favorite?1:0)-(x.favorite?1:0)||y.created-x.created:y.created-x.created);$('libraryCount').textContent=libItems.length+' salvos';$('librarySummary').textContent=a.length+' item(ns)';box.innerHTML=a.length?a.map(i=>`<article class="library-item"><img class="library-cover" src="${i.cover||cover(i.name,i.kind==='video')}" alt="Capa"><div class="library-info"><div class="library-name">${libEsc(i.name)}</div><div class="library-meta">${libEsc(i.genre)} · ${i.kind==='link'?(isYoutubePage(i.source)?'página do YouTube':'link direto'): (i.type||'arquivo')}</div><div class="library-convert"><select data-format="${i.id}"><option value="original">Baixar original</option><option value="mp3">Converter para MP3</option><option value="wav">Converter para WAV</option><option value="cover">Gerar capa PNG</option></select><button class="cy" data-get="${i.id}">${linkButtonLabel(i)}</button></div></div><div class="library-actions"><button class="fav" data-fav="${i.id}">${i.favorite?'★':'☆'}</button><button class="danger" data-del="${i.id}">×</button></div></article>`).join(''):'<div class="library-empty">Seu acervo está vazio. Importe um arquivo ou salve um link acima.</div>';box.querySelectorAll('[data-fav]').forEach(b=>b.onclick=async()=>{const i=libItems.find(x=>x.id===b.dataset.fav);i.favorite=!i.favorite;await libPut(i);renderLibrary();});box.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(confirm('Excluir este item?')){await libDelete(b.dataset.del);libItems=libItems.filter(x=>x.id!==b.dataset.del);renderLibrary();}});box.querySelectorAll('[data-get]').forEach(b=>b.onclick=()=>libraryGet(libItems.find(x=>x.id===b.dataset.get),box.querySelector(`[data-format="${b.dataset.get}"]`).value));}
+async function libraryGet(i,format){if(!i)return;if(i.kind==='link'){if(isYoutubePage(i.source)){window.open(i.source,'_blank','noopener');setStatus('Link do YouTube aberto. Esta versão estática não converte páginas do YouTube em MP3.','ok');return;}try{setStatus('Baixando arquivo do link...');const r=await fetch(i.source,{mode:'cors'});if(!r.ok)throw new Error('HTTP '+r.status);const blob=await r.blob();const ext=(blob.type.split('/')[1]||'bin').split(';')[0];downloadBlob(blob,safeFilename(i.name,ext));setStatus('Download iniciado.','ok');}catch(e){window.open(i.source,'_blank','noopener');setStatus('O servidor não permitiu o download automático. Abra o link e salve o arquivo pelo navegador.','err');}return;}if(format==='cover'){const data=i.cover||cover(i.name);const blob=await (await fetch(data)).blob();downloadBlob(blob,safeFilename(i.name,'png'));return;}if(format==='original'){downloadBlob(i.blob,safeFilename(i.name,(i.type||'audio/mpeg').split('/')[1]||'bin'));setStatus('Download original iniciado.','ok');return;}try{setStatus('Convertendo para '+format.toUpperCase()+'...');const buf=await ac().decodeAudioData(await i.blob.arrayBuffer()),out=format==='mp3'?encodeMp3(buf,192):encodeWav(buf);downloadBlob(out,safeFilename(i.name,format));setStatus('Download iniciado.','ok');}catch(e){setStatus('Este arquivo não pôde ser convertido no navegador. Use Baixar original.','err');}}
 $('libraryFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const base=f.name.replace(/\.[^.]+$/,'');const kind=f.type.startsWith('video')?'video':'audio';$('libraryDraft').hidden=false;$('libraryDraft').innerHTML=`<b>${libEsc(f.name)}</b><div class="grid2" style="margin-top:8px"><input id="draftName" value="${libEsc(base)}"><select id="draftGenre"><option>${guess(base)}</option><option>Funk</option><option>Modão / Sertanejo</option><option>Trap / Drill</option><option>Rap / Hip-hop</option><option>Pagode / Samba</option><option>Forró / Piseiro</option><option>MPB</option><option>Pop</option><option>Rock</option><option>Gospel</option><option>Outro</option></select></div><button id="btnCommitFile" class="ok" style="width:100%;margin-top:8px">💾 Salvar no meu acervo</button>`;$('btnCommitFile').onclick=async()=>{const i={id:uid(),name:$('draftName').value||base,genre:$('draftGenre').value,kind,type:f.type,size:f.size,blob:f,cover:cover(base,kind==='video'),created:Date.now(),favorite:false};await libPut(i);libItems.push(i);$('libraryDraft').hidden=true;e.target.value='';renderLibrary();setStatus('Música salva no acervo deste dispositivo.','ok');};};
 $('btnSaveUrl').onclick=async()=>{const source=$('libraryUrl').value.trim();if(!/^https?:\/\//i.test(source)){setStatus('Cole um link válido.','err');return;}const id=ytId(source),name=id?'YouTube · '+id:'Link musical',i={id:uid(),name,genre:'Outro',kind:'link',source,cover:id?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':cover(name),created:Date.now(),favorite:false};await libPut(i);libItems.push(i);$('libraryUrl').value='';renderLibrary();setStatus('Link salvo no acervo. O áudio não foi baixado.','ok');};
 ['librarySearch','libraryGenre','librarySort'].forEach(id=>$(id).addEventListener('input',renderLibrary));window.NEXO_LIBRARY=()=>libItems;window.NEXO_LIBRARY_SAVE=libPut;libAll().then(x=>{libItems=x;renderLibrary();}).catch(()=>setStatus('Não foi possível abrir o acervo local.','err'));
