@@ -1,0 +1,70 @@
+/* ===== VÓRTICE/EX VIP: carrossel de fundo, login e painel ===== */
+#vipBg{position:fixed;inset:0;z-index:0;overflow:hidden;display:none;pointer-events:none;background:#09090f}
+body.vip-on #vipBg{display:block}
+#vipBg .vip-frame{position:absolute;inset:-2%;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s ease-in-out;transform:scale(1.02)}
+#vipBg .vip-frame.show{opacity:1}
+#vipBg .vip-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,9,15,.72) 0%,rgba(9,9,15,.42) 38%,rgba(9,9,15,.78) 100%)}
+#vipBg .vip-vignette{position:absolute;inset:0;box-shadow:inset 0 0 160px 40px rgba(0,0,0,.55)}
+body.vip-on{background:rgba(9,9,15,.58) !important}
+body.vip-on .wrap{position:relative;z-index:1}
+body.vip-on .card,body.vip-on #status{backdrop-filter:blur(1px)}
+
+.vip-top-btn{min-height:34px;padding:4px 10px;font-size:12px;border-radius:999px;background:var(--card2);border:1px solid var(--line);color:var(--txt)}
+.vip-top-btn.vip{background:linear-gradient(135deg,#7c3aed,#e879f9);border-color:transparent;color:#fff}
+
+.vip-sheet{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;background:rgba(3,3,8,.62);backdrop-filter:blur(3px)}
+.vip-sheet.open{display:flex}
+.vip-sheet .box{width:min(560px,100%);max-height:92vh;overflow:auto;background:#11111b;border:1px solid #2d2d42;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -20px 60px rgba(0,0,0,.6)}
+.vip-sheet h3{margin:0 0 4px;font-size:18px}
+.vip-sheet p.hint{margin:0 0 12px;color:var(--mut);font-size:12.5px;line-height:1.45}
+.vip-sheet label.f{display:block;font-size:12px;color:var(--mut);margin:12px 0 6px}
+.vip-sheet input[type=email],.vip-sheet input[type=text],.vip-sheet input[type=password]{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:#191926;color:var(--txt);padding:0 12px;font:inherit}
+.vip-sheet .row2{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.vip-sheet button.primary{flex:1;min-height:46px;border-radius:12px;border:0;background:linear-gradient(135deg,#22d3ee,#e879f9);color:#09090f;font-weight:800}
+.vip-sheet button.ghost{min-height:46px;border-radius:12px;border:1px solid var(--line);background:#191926;color:var(--txt);padding:0 14px}
+.vip-sheet .msg{font-size:12.5px;margin-top:10px;min-height:18px}
+.vip-sheet .msg.ok{color:#34d399}.vip-sheet .msg.err{color:#f87171}
+.vip-sheet .providers{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
+.vip-sheet .prov{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:12px;border:1px solid var(--line);background:#191926;color:var(--txt);text-decoration:none;font-weight:600;font-size:14px}
+.vip-sheet .sep{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:11px;margin:14px 0 4px;text-transform:uppercase;letter-spacing:.08em}
+.vip-sheet .sep:before,.vip-sheet .sep:after{content:"";flex:1;height:1px;background:var(--line)}
+
+.vip-panel .thumb{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;background:#161622}
+.vip-panel .thumb img{width:64px;height:48px;object-fit:cover;border-radius:8px;flex:none;background:#0c0c14}
+.vip-panel .thumb .nm{flex:1;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vip-panel .thumb button{min-height:32px;padding:2px 8px;font-size:12px;border-radius:8px;border:1px solid var(--line);background:#1d1d2b;color:var(--txt)}
+.vip-panel .thumb.off{opacity:.45}
+.vip-panel .ctl{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--mut);margin-top:12px}
+.vip-panel input[type=range]{width:100%;margin:4px 0 0}
+.vip-panel select{min-height:40px;border-radius:10px;background:#191926;color:var(--txt);border:1px solid var(--line);padding:0 10px;width:100%;margin-top:6px}
+.vip-panel .badge{display:inline-block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:#2a1140;color:#e9d5ff;border:1px solid #7c3aed;margin-left:6px}
+.vip-panel .empty{font-size:12.5px;color:var(--mut);padding:10px;border:1px dashed var(--line);border-radius:12px;text-align:center}
+@media (prefers-reduced-motion: reduce){#vipBg .vip-frame{transition:none}}
+
+/* A aplicação só fica visível após uma sessão válida. */
+body:not(.auth-ready) .wrap, body:not(.auth-ready) .dock, body.auth-required .wrap, body.auth-required .dock{visibility:hidden}
+body.auth-required{overflow:hidden}
+.vip-sheet.required{display:flex;align-items:center;background:radial-gradient(circle at 50% 0%,rgba(34,211,238,.14),rgba(3,3,8,.96) 52%)}
+.vip-sheet.required .box{width:min(460px,calc(100% - 28px));max-height:calc(100vh - 28px);border-radius:26px;border-color:#3a3560;box-shadow:0 24px 90px rgba(0,0,0,.75);padding:26px 20px calc(24px + env(safe-area-inset-bottom))}
+.vip-sheet.required h3{font-size:26px;letter-spacing:-.04em;background:linear-gradient(90deg,var(--cy),var(--mg));-webkit-background-clip:text;background-clip:text;color:transparent}
+.vip-sheet.required p.hint{font-size:13px;margin-bottom:18px}
+.vip-sheet.required .primary{min-height:52px;font-size:15px}
+.vip-sheet.required .providers{gap:10px}
+.vip-sheet.required .prov{min-height:50px;background:#171725}
+.vip-sheet.required #lgClose{display:none}
+
+.welcome-user{display:none;color:var(--txt);font-weight:800;font-size:12px;white-space:nowrap}
+body.auth-ready:not(.auth-required) .welcome-user{display:inline}
+@media (max-width:430px){.welcome-user{font-size:11px}.top-actions{gap:4px}}
+
+/* Paleta Noite de Estúdio; o tema dourado/lilás só é ativado pelo backend para o fundador. */
+body.founder-theme{--bg:#120d1c;--card:#21162d;--card2:#30203d;--line:#5b3e67;--cy:#f4c95d;--mg:#c084fc;--txt:#fff9ed;--mut:#cbbbd5}
+body.founder-theme .brand span{color:#f4c95d}
+body.founder-theme .pill{color:#f4c95d;border-color:#7b5535}
+body.founder-theme .vip-top-btn.vip{background:linear-gradient(135deg,#8b5cf6,#f4c95d);color:#1b1020}
+body.founder-theme .vip-sheet.required .box{border-color:#8b5cf6}
+.login-provider-google{border-color:#4285f4!important}.login-provider-apple{border-color:#f5f5f5!important}.login-provider-microsoft{border-color:#7c83ff!important}
+.vip-sheet button[disabled]{opacity:.55;cursor:wait}
+
+.login-security-note{margin:14px 0 0;color:var(--mut);font-size:11px;line-height:1.45;text-align:center}
+.vip-sheet .prov b{min-width:18px;font-size:16px}

@@ -1,0 +1,15 @@
+NEXO MUSIC — BIBLIOTECA E ESTÚDIO PORTÁTIL
+
+1. Extraia o ZIP e abra GOOGLE-SETUP.md.
+2. Crie o Client ID OAuth no Google Cloud e preencha google-config.js.
+3. Rode a pasta por um servidor web, por exemplo: python3 -m http.server 5500.
+4. Abra http://localhost:5500 e entre com Google na aba Biblioteca.
+5. Importe músicas, crie playlists/pastas e adicione faixas aos seus projetos.
+6. Use Abrir para preparar a primeira faixa no estúdio.
+7. Use Postar dentro da playlist para levar a faixa ao exportador social.
+8. Escolha uma imagem, crie o vídeo vertical e envie pelo TikTok, WhatsApp ou pelo menu Escolher onde enviar.
+9. Sincronize arquivos locais no seu Google Drive e salve mixes exportados.
+
+A biblioteca e as playlists também funcionam sem login, apenas neste dispositivo.
+
+Links do YouTube podem ser guardados, mas esta edição não baixa áudio diretamente da plataforma.

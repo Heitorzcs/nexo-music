@@ -1,0 +1,36 @@
+/* Modo portátil: sem autenticação, somente identificação local por nome. */
+body:not(.auth-ready) .wrap,
+body:not(.auth-ready) .dock,
+body.auth-required .wrap,
+body.auth-required .dock { visibility: visible !important; }
+body.auth-required { overflow: auto; }
+
+.portable-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: radial-gradient(circle at 50% 0%, rgba(139,92,246,.28), rgba(3,3,8,.97) 60%);
+}
+.portable-box {
+  width: min(440px, 100%);
+  display: grid;
+  gap: 12px;
+  padding: 28px 20px 24px;
+  border: 1px solid #4c3b72;
+  border-radius: 26px;
+  background: #11111b;
+  color: #f7f5ff;
+  box-shadow: 0 24px 90px rgba(0,0,0,.72);
+}
+.portable-mark { font-weight: 900; font-size: 18px; letter-spacing: .03em; }
+.portable-mark span { color: #f4c95d; }
+.portable-box h1 { margin: 0; font-size: 26px; line-height: 1.1; letter-spacing: -.04em; }
+.portable-box p { margin: 0; color: #bfc2d6; font-size: 13px; line-height: 1.5; }
+.portable-box label { color: #bfc2d6; font-size: 12px; margin-top: 4px; }
+.portable-box input { width: 100%; min-height: 50px; }
+.portable-box button { min-height: 52px; border: 0; background: linear-gradient(135deg,#8b5cf6,#f4c95d); color: #17101f; font-weight: 900; }
+.portable-box button.portable-guest { min-height: 44px; background: transparent; border: 1px solid #4c3b72; color: #c7c9dc; font-size: 13px; }
+.portable-box small { color: #8f92aa; font-size: 11px; text-align: center; }
