@@ -11,22 +11,22 @@
 <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22EX%20%C3%89%20EX%20%E2%80%94%20Est%C3%BAdio%20Vocal%20Mobile%22%2C%22short_name%22%3A%22EX%20%C3%89%20EX%22%2C%22description%22%3A%22Edi%C3%A7%C3%A3o%20manual%20de%20voz%20e%20beat%20em%20127%20BPM.%22%2C%22lang%22%3A%22pt-BR%22%2C%22start_url%22%3A%22./%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%2309090f%22%2C%22theme_color%22%3A%22%2309090f%22%2C%22orientation%22%3A%22portrait-primary%22%7D">
 <title>NEXO MUSIC — Biblioteca e estúdio musical</title>
 <meta name="description" content="Grave, corte, encaixe no beat de 127 BPM e exporte MP3 direto do celular. Edição manual com toque, sem recomeçar do zero.">
-<link rel="canonical" href="https://8080-i69ppxskss7ub2625is0c-79308aa5.us5.manus.computer/">
+<link rel="canonical" href="https://heitorzcs.github.io/nexo-music/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="EX É EX">
+<meta property="og:site_name" content="NEXO MUSIC">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="EX É EX — Estúdio vocal mobile com edição na linha do tempo">
+<meta property="og:title" content="NEXO MUSIC — Estúdio musical com edição na linha do tempo">
 <meta property="og:description" content="Grave, corte, encaixe no beat de 127 BPM e exporte MP3 direto do celular. Edição manual com toque, sem recomeçar do zero.">
-<meta property="og:url" content="https://8080-i69ppxskss7ub2625is0c-79308aa5.us5.manus.computer/">
-<meta property="og:image" content="https://8080-i69ppxskss7ub2625is0c-79308aa5.us5.manus.computer/og.png">
+<meta property="og:url" content="https://heitorzcs.github.io/nexo-music/">
+<meta property="og:image" content="https://heitorzcs.github.io/nexo-music/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="EX É EX: edite sua voz no celular no tempo do beat">
+<meta property="og:image:alt" content="NEXO MUSIC: edite sua voz no celular ou computador">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="EX É EX — Estúdio vocal mobile com edição na linha do tempo">
+<meta name="twitter:title" content="NEXO MUSIC — Estúdio musical com edição na linha do tempo">
 <meta name="twitter:description" content="Grave, corte, encaixe no beat de 127 BPM e exporte MP3 direto do celular. Edição manual com toque, sem recomeçar do zero.">
-<meta name="twitter:image" content="https://8080-i69ppxskss7ub2625is0c-79308aa5.us5.manus.computer/og.png">
+<meta name="twitter:image" content="https://heitorzcs.github.io/nexo-music/og.png">
 <link rel="stylesheet" href="vip.css">
 <link rel="stylesheet" href="portable-mode.css">
 <script src="https://accounts.google.com/gsi/client" defer></script>
@@ -35,7 +35,7 @@
 <script src="social-export.js" defer></script>
 <script src="playlist-module.js" defer></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"EX É EX","applicationCategory":"MultimediaApplication","operatingSystem":"iOS, Android, Web","url":"https://8080-i69ppxskss7ub2625is0c-79308aa5.us5.manus.computer/","description":"Grave, corte, encaixe no beat de 127 BPM e exporte MP3 direto do celular. Edição manual com toque, sem recomeçar do zero.","inLanguage":"pt-BR","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"featureList":["Edição de áudio por toque na linha do tempo","Encaixe em grade de 127 BPM","Preservação de tom (WSOLA)","Exportação em MP3 e WAV","Funciona offline como PWA"],"author":{"@type":"Person","name":"Heitor Caraça de Souza"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"NEXO MUSIC","applicationCategory":"MultimediaApplication","operatingSystem":"iOS, Android, Web","url":"https://heitorzcs.github.io/nexo-music/","description":"Estúdio musical gratuito para organizar, editar, mixar e exportar vozes e beats no navegador.","inLanguage":"pt-BR","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"featureList":["Edição de áudio por toque na linha do tempo","Crossfade entre vozes","Encaixe em grade de BPM","Exportação em MP3 e WAV","Biblioteca local e playlists","Funciona offline como PWA"],"author":{"@type":"Person","name":"Heitor Caraça de Souza"}}
 </script>
 
 <style>
@@ -56,7 +56,7 @@ body{
   padding-top:calc(8px + var(--safe-t));
   padding-bottom:calc(132px + var(--safe-b));
 }
-.wrap{max-width:640px;margin:0 auto;padding:0 12px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 24px}
 
 /* Top Bar */
 .topbar{
@@ -92,6 +92,7 @@ body{
 .tab.active{background:var(--card2);color:#fff;box-shadow:inset 0 0 0 1px var(--mg)}
 .panel{display:none}
 .panel.active{display:grid;gap:12px}
+.panel.active>.card{min-width:0}
 
 /* Cards & Controls */
 .card{
@@ -222,6 +223,35 @@ textarea{width:100%;min-height:90px;margin-top:8px;font-size:16px}
 body.timeline-dragging{overflow:hidden;overscroll-behavior:none}
 canvas.timeline-active{touch-action:none}
 body.timeline-dragging *{user-select:none;-webkit-user-select:none}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tab:focus-visible{outline:3px solid #22d3ee;outline-offset:2px}
+@media (min-width:900px){
+  body{padding-bottom:calc(156px + var(--safe-b));}
+  .wrap{padding-left:32px;padding-right:32px}
+  .topbar{padding:14px 0 16px}
+  .brand{font-size:22px}
+  .tabs{gap:8px;padding:7px;margin-bottom:16px}
+  .tab{min-height:48px;font-size:14px}
+  .panel.active{grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+  .panel.active>.card{grid-column:span 6}
+  #tabLibrary>.library-hero,#tabLibrary>.card:nth-child(4),#tabAudio>.card:nth-child(3),#tabAudio>.card:nth-child(4),#tabMix>.card:nth-child(3),#tabLyrics>.card{grid-column:1/-1}
+  #tabLibrary>.card:nth-child(2),#tabLibrary>.card:nth-child(3){grid-column:span 6}
+  #tabFit>.card:first-child{grid-column:span 8}
+  #tabFit>.card:nth-child(2){grid-column:span 4}
+  #tabFit>.card:nth-child(3){grid-column:1/-1}
+  #tabAudio>.card:first-child,#tabAudio>.card:nth-child(2),#tabMix>.card:first-child,#tabMix>.card:nth-child(2){grid-column:span 6}
+  .card{padding:18px;border-radius:18px}
+  .card h2{font-size:17px}
+  canvas{height:260px}
+  .dock{padding-left:24px;padding-right:24px}
+  .dock-inner{max-width:1200px;grid-template-columns:minmax(180px,1fr) minmax(320px,2fr) minmax(340px,1.5fr);gap:10px;align-items:center}
+  .dock-top{grid-column:1;grid-row:1 / span 2;display:grid;align-content:center}
+  .transport-progress{grid-column:2;grid-row:1}
+  .transport-mini{grid-column:2;grid-row:2}
+  .dock-bottom{grid-column:3;grid-row:1 / span 2;justify-content:flex-end}
+  .clock{font-size:21px}
+  .library-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .playlist-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media (max-width:430px){
   .wrap{padding:0 9px}
   .tabs{gap:3px;padding:4px}
@@ -251,18 +281,18 @@ body.timeline-dragging *{user-select:none;-webkit-user-select:none}
     </div>
   </div>
 
-  <div id="status">1) Coloque ou gere um beat (opcional). 2) Adicione seus áudios de voz em sequência.</div>
+  <div id="status" role="status" aria-live="polite">1) Coloque ou gere um beat (opcional). 2) Adicione seus áudios de voz em sequência.</div>
 
-  <nav class="tabs">
-    <button class="tab active" data-tab="tabLibrary">1. Biblioteca</button>
-    <button class="tab" data-tab="tabAudio">2. Áudio</button>
-    <button class="tab" data-tab="tabFit">3. Encaixe</button>
-    <button class="tab" data-tab="tabMix">4. Mix/WAV</button>
-    <button class="tab" data-tab="tabLyrics">5. Letra</button>
+  <nav class="tabs" role="tablist" aria-label="Etapas do estúdio">
+    <button class="tab active" id="tabBtnLibrary" role="tab" aria-selected="true" aria-controls="tabLibrary" tabindex="0" data-tab="tabLibrary">1. Biblioteca</button>
+    <button class="tab" id="tabBtnAudio" role="tab" aria-selected="false" aria-controls="tabAudio" tabindex="-1" data-tab="tabAudio">2. Áudio</button>
+    <button class="tab" id="tabBtnFit" role="tab" aria-selected="false" aria-controls="tabFit" tabindex="-1" data-tab="tabFit">3. Encaixe</button>
+    <button class="tab" id="tabBtnMix" role="tab" aria-selected="false" aria-controls="tabMix" tabindex="-1" data-tab="tabMix">4. Mix/WAV</button>
+    <button class="tab" id="tabBtnLyrics" role="tab" aria-selected="false" aria-controls="tabLyrics" tabindex="-1" data-tab="tabLyrics">5. Letra</button>
   </nav>
 
   <!-- ABA 1: BIBLIOTECA -->
-  <section id="tabLibrary" class="panel active">
+  <section id="tabLibrary" class="panel active" role="tabpanel" aria-labelledby="tabBtnLibrary">
     <div class="card library-hero"><div class="library-kicker">NEXO MUSIC · SEU ACERVO</div><h2>Salve, encontre e transforme suas músicas</h2><p class="mut">Tudo que você importar fica salvo neste dispositivo. Funciona com funk, modão, sertanejo, trap, rap, gospel, pagode, MPB, rock, pop, forró, eletrônica e qualquer outro estilo.</p></div>
     <div class="card drive-card"><h2 style="color:var(--mg)">Login e backup no Google Drive</h2><p class="mut">Autorize o NEXO MUSIC a salvar os arquivos criados por você no seu próprio Google Drive. O app não recebe sua senha e não usa servidor próprio.</p><div class="row"><button id="btnGoogleLogin" class="cy">Entrar com Google</button><button id="btnGoogleLogout" hidden>Sair</button></div><div id="driveUser" class="mut">Não conectado</div><div id="driveStatus" class="drive-status">Configuração pendente</div><button id="btnDriveSync" class="ok" style="width:100%;margin-top:8px">☁️ Sincronizar arquivos locais</button></div>
     <div class="card"><h2 style="color:var(--cy)">Adicionar ao acervo</h2><label class="file-btn">📁 Importar áudio ou vídeo do aparelho<input type="file" id="libraryFile" accept="audio/*,video/*,.mp3,.wav,.m4a,.ogg,.aac,.flac,.mp4,.webm,.mov"></label><div class="row"><input id="libraryUrl" type="url" placeholder="Cole um link do YouTube ou outra fonte" style="flex:1;min-width:220px"><button id="btnSaveUrl" class="cy">🔗 Salvar link</button></div><div class="mut">Links ficam organizados no acervo para você copiar ou abrir. A página portátil não baixa áudio diretamente do YouTube; use arquivos que você tenha direito de baixar.</div><div id="libraryDraft" class="library-draft" hidden></div></div>
@@ -271,7 +301,7 @@ body.timeline-dragging *{user-select:none;-webkit-user-select:none}
   </section>
 
   <!-- ABA 2: ÁUDIO -->
-  <section id="tabAudio" class="panel">
+  <section id="tabAudio" class="panel" role="tabpanel" aria-labelledby="tabBtnAudio" hidden>
     <div class="card">
       <h2 style="color:var(--cy)">01. Beat (Base)</h2>
       <label class="file-btn">
@@ -440,7 +470,7 @@ body.timeline-dragging *{user-select:none;-webkit-user-select:none}
   </section>
 
   <!-- ABA 2: ENCAIXE E GRADE -->
-  <section id="tabFit" class="panel">
+  <section id="tabFit" class="panel" role="tabpanel" aria-labelledby="tabBtnFit" hidden>
     <div class="card">
       <h2>Alinhar voz no beat</h2>
       <div class="grid2">
@@ -503,7 +533,7 @@ body.timeline-dragging *{user-select:none;-webkit-user-select:none}
   </section>
 
   <!-- ABA 3: MIX & EXPORTAÇÃO -->
-  <section id="tabMix" class="panel">
+  <section id="tabMix" class="panel" role="tabpanel" aria-labelledby="tabBtnMix" hidden>
     <div class="card">
       <h2>Volumes e equilíbrio</h2>
       <button id="btnLevel" style="width:100%;margin-bottom:8px">⚖️ Nivelar Voz +3 dB acima do Beat</button>
@@ -562,7 +592,7 @@ body.timeline-dragging *{user-select:none;-webkit-user-select:none}
       <div id="exportOut" hidden style="margin-top:12px">
         <audio id="exportAudio" controls style="width:100%"></audio>
         <div class="row" style="margin-top:10px">
-          <a id="exportLink" class="cta ok" style="flex:1;text-align:center;text-decoration:none;display:block" download="mix-funk-mobile.wav">⬇️ Baixar WAV</a>
+          <a id="exportLink" class="cta ok" style="flex:1;text-align:center;text-decoration:none;display:block" download="nexo-music-mix.wav">⬇️ Baixar WAV</a>
         </div>
         <button id="btnShare" class="cy" style="width:100%;margin-top:8px" hidden>📤 Compartilhar / Salvar em Arquivos</button>
         <button id="btnDriveExport" class="ok" style="width:100%;margin-top:8px">☁️ Salvar este mix no Google Drive</button>
@@ -586,7 +616,7 @@ body.timeline-dragging *{user-select:none;-webkit-user-select:none}
   </section>
 
   <!-- ABA 4: TELEPROMPTER & LETRA -->
-  <section id="tabLyrics" class="panel">
+  <section id="tabLyrics" class="panel" role="tabpanel" aria-labelledby="tabBtnLyrics" hidden>
     <div class="card">
       <h2>Teleprompter</h2>
       <div class="row" style="margin:6px 0 10px">
@@ -613,7 +643,7 @@ body.timeline-dragging *{user-select:none;-webkit-user-select:none}
     </div>
     <div class="transport-mini">
       <button id="btnBack10" title="Voltar 10 segundos">−10s</button>
-      <button class="play-main cy" id="btnPlay" aria-label="Reproduzir">▶</button>
+      <button class="play-main cy" id="btnPlay" aria-label="Reproduzir" aria-pressed="false">▶</button>
       <button id="btnPause" aria-label="Pausar">Ⅱ</button>
       <button id="btnStop" aria-label="Parar e voltar ao início">■</button>
       <button id="btnFwd10" title="Avançar 10 segundos">+10s</button>
@@ -954,14 +984,31 @@ function setStatus(msg, kind = "") {
   $("dockInfo").textContent = msg.slice(0, 42) + (msg.length > 42 ? "…" : "");
 }
 
-/* Navegação por abas (essencial para tela de celular) */
-document.querySelectorAll(".tab").forEach(btn => {
-  btn.onclick = () => {
-    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
-    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-    btn.classList.add("active");
-    $(btn.dataset.tab).classList.add("active");
-    if (btn.dataset.tab === "tabAudio") drawTimeline();
+/* Navegação por etapas: mouse, teclado e leitor de tela */
+const tabs = [...document.querySelectorAll(".tab")];
+function activateTab(id, focus = false) {
+  const btn = tabs.find(b => b.dataset.tab === id) || tabs[0];
+  tabs.forEach(b => {
+    const selected = b === btn;
+    b.classList.toggle("active", selected);
+    b.setAttribute("aria-selected", String(selected));
+    b.tabIndex = selected ? 0 : -1;
+  });
+  document.querySelectorAll(".panel").forEach(p => {
+    const selected = p.id === btn.dataset.tab;
+    p.classList.toggle("active", selected);
+    p.hidden = !selected;
+  });
+  if (focus) btn.focus();
+  if (btn.dataset.tab === "tabAudio") requestAnimationFrame(drawTimeline);
+}
+tabs.forEach((btn, index) => {
+  btn.onclick = () => activateTab(btn.dataset.tab);
+  btn.onkeydown = e => {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+    e.preventDefault();
+    const next = e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : (index + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+    activateTab(tabs[next].dataset.tab, true);
   };
 });
 
@@ -2808,6 +2855,9 @@ function startPlayback() {
   g.srcs = schedule(c, g, playHead, when);
   activeGraph = g;
   playing = true;
+  $("btnPlay").textContent = "▶ Tocando";
+  $("btnPlay").setAttribute("aria-label", "Reproduzindo");
+  $("btnPlay").setAttribute("aria-pressed", "true");
   playCtxStart = when;
   playWallStart = performance.now();
 }
@@ -2825,12 +2875,18 @@ function pausePlayback() {
   playHead = clamp(currentTimePos(), 0, totalDuration());
   playing = false;
   haltGraph();
+  $("btnPlay").textContent = "▶";
+  $("btnPlay").setAttribute("aria-label", "Reproduzir");
+  $("btnPlay").setAttribute("aria-pressed", "false");
 }
 
 function stopPlayback() {
   playing = false;
   haltGraph();
   playHead = 0;
+  $("btnPlay").textContent = "▶";
+  $("btnPlay").setAttribute("aria-label", "Reproduzir");
+  $("btnPlay").setAttribute("aria-pressed", "false");
   drawTimeline();
 }
 
@@ -2851,8 +2907,8 @@ $("btnFwd10").onclick = () => seekTo(currentTimePos() + 10);
 $("seekBar").oninput = (e) => seekTo(Number(e.target.value));
 $("playerVolume").oninput = (e) => {
   const v = Number(e.target.value) / 100;
-  if (activeGraph?.gB) activeGraph.gB.gain.value = v * num("volB", 85) / 100;
-  if (activeGraph?.gV) activeGraph.gV.gain.value = v * num("volV", 100) / 100;
+  if (activeGraph?.beatGain) activeGraph.beatGain.gain.value = v * num("volB", 85) / 100;
+  if (activeGraph?.voiceOut) activeGraph.voiceOut.gain.value = v * num("volV", 100) / 100;
 };
 
 function updateLabels() {
@@ -2957,13 +3013,13 @@ function zipStore(name, data) {
 
 let exportUrl = null;
 function showExport(blob) {
-  window.__nexoLastExport={blob,name:"ex-ex-mix.wav"};
+  window.__nexoLastExport={blob,name:"nexo-music-mix.wav"};
   if (exportUrl) URL.revokeObjectURL(exportUrl);
   exportUrl = URL.createObjectURL(blob);
   $("exportAudio").src = exportUrl;
   $("exportLink").href = exportUrl;
   $("exportOut").hidden = false;
-  const file = new File([blob], "mix-funk-mobile.wav", { type: "audio/wav" });
+  const file = new File([blob], "nexo-music-mix.wav", { type: "audio/wav" });
   const canShare = !!(navigator.canShare && navigator.share && navigator.canShare({ files: [file] }));
   $("btnShare").hidden = !canShare;
   $("btnShare").onclick = async () => {
@@ -3011,11 +3067,15 @@ function showAudioExport(blob,name,title){
   const file=new File([blob],name,{type:blob.type});
   const canShare=!!(navigator.canShare&&navigator.share&&navigator.canShare({files:[file]}));
   $("btnShare").hidden=!canShare;
-  $("btnShare").onclick=async()=>{try{await navigator.share({files:[file],title:title||"EX É EX"});}catch(e){if(e&&e.name!=="AbortError")setStatus("Não deu para compartilhar. Use o botão Baixar.","err");}};
+  $("btnShare").onclick=async()=>{try{await navigator.share({files:[file],title:title||"NEXO MUSIC"});}catch(e){if(e&&e.name!=="AbortError")setStatus("Não deu para compartilhar. Use o botão Baixar.","err");}};
   $("exportOut").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
+let exportBusy=false;
+function setExportBusy(v){exportBusy=v;["btnExport","btnExportMp3"].forEach(id=>{const b=$(id);if(b)b.disabled=v;});}
 async function exportMix(format){
+  if(exportBusy)return;
   if(!beatBuf&&!currentVoice()){setStatus("Carregue o beat ou a voz primeiro.","err");return;}
+  setExportBusy(true);
   try{
     setStatus("Renderizando "+format.toUpperCase()+"... aguarde alguns segundos.");
     const rendered=await renderMixBuffer();
@@ -3023,14 +3083,15 @@ async function exportMix(format){
       setStatus("Codificando MP3...");
       await new Promise(r=>setTimeout(r,30));
       const blob=encodeMp3(rendered,128);
-      showAudioExport(blob,"ex-ex-mix.mp3","Mix EX É EX");
+      showAudioExport(blob,"nexo-music-mix.mp3","Mix NEXO MUSIC");
       setStatus("Mix MP3 pronta! Toque em Baixar MP3 ou Compartilhar.","ok");
     }else{
       const blob=encodeWav(rendered);
-      showAudioExport(blob,"ex-ex-mix.wav","Mix EX É EX");
+      showAudioExport(blob,"nexo-music-mix.wav","Mix NEXO MUSIC");
       setStatus("Mix WAV pronta! Toque em Baixar WAV ou Compartilhar.","ok");
     }
   }catch(e){setStatus("Erro ao exportar: "+e.message,"err");}
+  finally{setExportBusy(false);}
 }
 $("btnExport").onclick=()=>exportMix("wav");
 $("btnExportMp3").onclick=()=>exportMix("mp3");
@@ -3403,7 +3464,8 @@ drawTimeline();
 updateTimelineSelection();
 requestAnimationFrame(loop);
 </script>
-<script src="portable-access.js" defer>/* ===== BIBLIOTECA LOCAL NEXO MUSIC ===== */
+<script src="portable-access.js" defer></script>
+<script>/* ===== BIBLIOTECA LOCAL NEXO MUSIC ===== */
 const LIB_DB='nexo-music-library-v1', LIB_STORE='items';
 let libItems=[];
 const libEsc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
